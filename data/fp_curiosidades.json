@@ -1,0 +1,116 @@
+{
+ "paginas": {
+  "ud01-redes/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Ethernet nació en una oficina de Xerox",
+    "texto": "Robert Metcalfe describió Ethernet en 1973 en el centro de investigación Xerox PARC para unir los ordenadores y las impresoras láser de la oficina por un cable coaxial compartido. Aquella red de 2,94 Mb/s es la antepasada directa del cable que hoy llega a tu PC.",
+    "fuente": "Wikipedia · Ethernet",
+    "url": "https://es.wikipedia.org/wiki/Ethernet"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Medio continente sin Internet por unos cables cortados",
+    "texto": "Entre enero y febrero de 2008 se dañaron varios cables submarinos en el Mediterráneo, cerca de Alejandría, y en Oriente Medio. Egipto, India, Pakistán y los países del golfo perdieron gran parte de su conexión internacional durante días: los medios físicos también fallan.",
+    "fuente": "Wikipedia · 2008 submarine cable disruption",
+    "url": "https://en.wikipedia.org/wiki/2008_submarine_cable_disruption"
+   }
+  ],
+  "ud02-integracion/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Las direcciones IPv4 se acabaron en 2011",
+    "texto": "El 3 de febrero de 2011 la IANA entregó los últimos bloques /8 de IPv4 a los registros regionales. Desde entonces conseguir direcciones nuevas es cada vez más difícil, y por eso existen las privadas, NAT e IPv6.",
+    "fuente": "Wikipedia · Agotamiento de las direcciones IPv4",
+    "url": "https://es.wikipedia.org/wiki/Agotamiento_de_las_direcciones_IPv4"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "KRACK: el día que WPA2 dejó de ser intocable",
+    "texto": "En 2017 el investigador Mathy Vanhoef publicó KRACK, un ataque contra el saludo de cuatro pasos de WPA2 que permitía descifrar tráfico wifi en casi cualquier dispositivo. Los fabricantes tuvieron que parchear móviles, portátiles y puntos de acceso, y el fallo impulsó WPA3.",
+    "fuente": "KRACK Attacks",
+    "url": "https://www.krackattacks.com/"
+   }
+  ],
+  "ud03-conmutadores/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Spanning Tree tiene hasta un poema",
+    "texto": "Radia Perlman inventó el algoritmo de Spanning Tree en 1985, cuando trabajaba en DEC. Lo explicó con un poema, «Algorhyme», que empieza: «I think that I shall never see a graph more lovely than a tree». La llaman a menudo «la madre de Internet».",
+    "fuente": "Wikipedia · Radia Perlman",
+    "url": "https://en.wikipedia.org/wiki/Radia_Perlman"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un hospital, cuatro días en papel por un bucle",
+    "texto": "En noviembre de 2002 la red del Beth Israel Deaconess Medical Center de Boston se colapsó durante cuatro días por un bucle de Spanning Tree en una red plana de capa 2 que había crecido sin diseño. El hospital volvió a las recetas y los historiales en papel.",
+    "fuente": "CIO · All Systems Down",
+    "url": "https://community.cisco.com/legacyfs/online/legacy/0/9/8/140890-All%20Systems%20Down%20-%20Scott%20Berinato(CIO).pdf"
+   }
+  ],
+  "ud04-routers/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Cisco nació de dos redes que no se entendían",
+    "texto": "Leonard Bosack y Sandy Lerner trabajaban en la Universidad de Stanford, en departamentos con redes distintas. Para conectarlas desarrollaron un router multiprotocolo y en 1984 fundaron Cisco, cuyo nombre viene de San Francisco.",
+    "fuente": "Wikipedia · Cisco Systems",
+    "url": "https://es.wikipedia.org/wiki/Cisco_Systems"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Pakistán dejó sin YouTube a medio mundo",
+    "texto": "El 24 de febrero de 2008 Pakistan Telecom creó una ruta para bloquear YouTube en su país, pero la anunció a su proveedor y este al resto de Internet. Durante unas dos horas el tráfico de YouTube de medio mundo acabó en Pakistán. Una ruta mal filtrada se propaga muy lejos.",
+    "fuente": "RIPE NCC · YouTube Hijacking",
+    "url": "https://www.ripe.net/publications/news/youtube-hijacking-a-ripe-ncc-ris-case-study/"
+   }
+  ],
+  "ud05-vlan/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Por qué hay 4094 VLAN",
+    "texto": "La etiqueta 802.1Q reserva 12 bits para el número de VLAN: 2¹² = 4096 valores, de los que el 0 y el 4095 están reservados. Por eso un conmutador admite como mucho 4094 VLAN.",
+    "fuente": "Wikipedia · IEEE 802.1Q",
+    "url": "https://es.wikipedia.org/wiki/IEEE_802.1Q"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Del aire acondicionado a las cajas registradoras",
+    "texto": "En 2013 los atacantes que robaron 40 millones de tarjetas a la cadena Target entraron con las credenciales de una empresa de climatización. Una red sin segmentar les permitió llegar desde ahí a los terminales de pago: separar redes con VLAN y filtros lo habría puesto mucho más difícil.",
+    "fuente": "Computerworld · Target breach and network segmentation",
+    "url": "https://www.computerworld.com/article/1517305/target-breach-happened-because-of-a-basic-network-segmentation-error.html"
+   }
+  ],
+  "ud06-enrutamiento/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El algoritmo de OSPF se inventó en una terraza",
+    "texto": "Edsger Dijkstra contó que diseñó su algoritmo del camino más corto en 1956 en unos veinte minutos, sentado en la terraza de un café de Ámsterdam y sin lápiz ni papel. OSPF lo ejecuta cada vez que cambia la red.",
+    "fuente": "Wikipedia · Dijkstra's algorithm",
+    "url": "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Facebook desapareció de Internet seis horas",
+    "texto": "El 4 de octubre de 2021 un comando de mantenimiento desconectó toda la red troncal de Facebook. Sus servidores DNS retiraron sus anuncios BGP y Facebook, Instagram y WhatsApp dejaron de existir para el resto de Internet durante unas seis horas.",
+    "fuente": "Meta Engineering · More details about the October 4 outage",
+    "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/"
+   }
+  ],
+  "ud07-acceso-internet/ud07-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "NAT iba a ser algo temporal",
+    "texto": "NAT se describió en 1994 en el RFC 1631 como una solución a corto plazo mientras llegaba un protocolo con más direcciones. Tres décadas después casi todas las casas y empresas siguen saliendo a Internet con PAT.",
+    "fuente": "RFC Editor · RFC 1631",
+    "url": "https://www.rfc-editor.org/rfc/rfc1631"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "7,5 millones de dólares por direcciones IP",
+    "texto": "En 2011 Microsoft compró a la quebrada Nortel 666 624 direcciones IPv4 por 7,5 millones de dólares, unos 11 dólares cada una. Fue la prueba de que las direcciones públicas ya eran un recurso escaso con precio de mercado.",
+    "fuente": "The Next Web · Microsoft buys 666,624 IPv4 addresses",
+    "url": "https://thenextweb.com/news/microsoft-just-scooped-up-666624-ipv4-addresses-for-7-5-million"
+   }
+  ]
+ }
+}
