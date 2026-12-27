@@ -76,6 +76,9 @@ Ejemplo: **`192.168.10.77/26`**.
 
 Si el prefijo cae en el 3.º octeto, el método es igual pero el «salto» se aplica a ese octeto. Ejemplo: **`172.16.35.9/21`** → 21 = 8 + 8 + 5 → el 3.er octeto tiene 5 bits de red y salto `2^3 = 8`: múltiplos de 8 → 32 ≤ 35 < 40. Red **`172.16.32.0`**, broadcast **`172.16.39.255`**, rango `172.16.32.1 – 172.16.39.254` → **2046 hosts**.
 
+> [!TIP]
+> **Comprueba con una resta.** *Broadcast* menos red, más uno, tiene que dar el tamaño del bloque. En el ejemplo: 127 − 64 + 1 = 64. Si no cuadra, repasa el múltiplo.
+
 ## 3. Partir una red en subredes iguales
 
 Necesitas **5 subredes** a partir de `192.168.1.0/24`:
@@ -192,3 +195,6 @@ Después responde:
 - Para N subredes iguales: busca `2^k ≥ N` y suma **k** bits al prefijo.
 - Para N equipos: el menor bloque con `bloque − 2 ≥ N`.
 - Comprueba siempre con `ipcalc`.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la píldora? Intenta ganar la medalla en el [juego](/subnetting-juego/): quiz, parejas y caza de errores.

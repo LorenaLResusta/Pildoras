@@ -1,0 +1,53 @@
+quiz:
+- q: "¿Por qué SSH sustituyó a `telnet`?"
+  o: ["Porque cifra todo el tráfico", "Porque es más antiguo", "Porque no usa la red", "Porque no necesita usuario"]
+  e: "Con `telnet`, la contraseña viajaba en claro."
+  ref: "ssh-y-claves#para-qué-sirve"
+- q: "¿Para qué sirve la frase de paso?"
+  o: ["Protege la clave privada si alguien copia el fichero", "Es la contraseña del servidor", "Cifra el disco", "Sustituye a la clave pública"]
+  e: "Se queda en tu equipo: el servidor no la ve."
+  ref: "ssh-y-claves#1-generar-tu-par-de-claves"
+- q: "¿En qué fichero del servidor acaba tu clave pública?"
+  o: ["`~/.ssh/authorized_keys`", "`~/.ssh/known_hosts`", "`/etc/ssh/sshd_config`", "`~/.ssh/config`"]
+  e: "`ssh-copy-id` la añade por ti."
+  ref: "ssh-y-claves#2-copiar-la-clave-pública-al-servidor"
+- q: "¿Qué consigues con un bloque `Host web` en `~/.ssh/config`?"
+  o: ["Conectar escribiendo solo `ssh web`", "Instalar un servidor web", "Entrar sin clave", "Abrir el puerto 80"]
+  e: "El alias funciona también con `scp` y `rsync`."
+  ref: "ssh-y-claves#3-cómodo-y-seguro-ssh-agent-y-sshconfig"
+- q: "Un panel solo escucha dentro del servidor. ¿Cómo lo ves en tu navegador?"
+  o: ["Con un túnel `ssh -L`", "Abriendo el puerto a Internet", "Con `scp`", "Con `ssh-add`"]
+  e: "Así no hay que exponerlo."
+  ref: "ssh-y-claves#4-copiar-ficheros-y-abrir-túneles"
+- q: "Has editado `sshd_config`. ¿Qué haces antes de recargar el servicio?"
+  o: ["Comprobarlo con `sudo sshd -t`", "Cerrar la sesión", "Borrar tus claves", "Reiniciar el equipo"]
+  e: "Un error en el fichero puede dejarte fuera."
+  ref: "ssh-y-claves#5-dejar-el-servidor-bien-cerrado"
+- q: "La conexión falla y no sabes por qué. ¿Qué pruebas?"
+  o: ["`ssh -v`", "`ssh -L`", "`ssh-keygen`", "`chmod 777 ~/.ssh`"]
+  e: "Te cuenta cada paso de la conexión."
+  ref: "ssh-y-claves#errores-típicos"
+parejas:
+- ["Clave privada", "No sale nunca de tu equipo"]
+- ["Clave pública", "Se deja en el servidor"]
+- ["`known_hosts`", "Huellas de los servidores conocidos"]
+- ["`ssh-agent`", "Recuerda la frase de paso en tu sesión"]
+- ["`scp`", "Copia ficheros por SSH"]
+- ["`chmod 600`", "Permisos de la clave privada"]
+caza:
+  titulo: "Pasos para entrar con clave y cerrar las contraseñas, con tres errores"
+  lineas:
+  - ["# En mi equipo: crear el par de claves"]
+  - ["ssh-keygen -t ed25519 -C \"lorena@aula\""]
+  - ["chmod 644 ~/.ssh/id_ed25519", "La privada solo la lee su dueña o dueño: 600. Con 644, SSH se niega a usarla."]
+  - ["# Llevar la clave al servidor"]
+  - ["scp ~/.ssh/id_ed25519 usuario@192.168.56.20:", "Esa es la privada. Se copia la pública con ssh-copy-id."]
+  - ["ssh usuario@192.168.56.20"]
+  - ["# En el servidor, dentro de /etc/ssh/sshd_config"]
+  - ["PasswordAuthentication no"]
+  - ["PubkeyAuthentication yes"]
+  - ["PermitRootLogin yes", "Mejor no: se entra con un usuario normal y después sudo."]
+  - ["# Comprobar y aplicar"]
+  - ["sudo sshd -t"]
+  - ["sudo systemctl reload ssh"]
+  - ["# Probar en otra terminal antes de cerrar esta"]

@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Dónde puedes capturar tráfico?"
+  o: ["En redes tuyas o con autorización", "En cualquier wifi abierta", "En la red del instituto sin avisar", "En todas"]
+  e: "Interceptar comunicaciones ajenas es delito."
+  ref: "wireshark#para-qué-sirve"
+- q: "¿Qué interfaz eliges para ver el tráfico interno de tu equipo?"
+  o: ["`lo`", "`eth0`", "`wlan0`", "`enp0s3`"]
+  e: "Es la interfaz de bucle local."
+  ref: "wireshark#1-la-ventana-de-wireshark"
+- q: "¿Qué panel enseña un paquete capa por capa?"
+  o: ["El de detalle", "La lista de paquetes", "El de bytes", "La barra de filtros"]
+  e: "Ethernet, IP, TCP y la aplicación."
+  ref: "wireshark#1-la-ventana-de-wireshark"
+- q: "¿Cuándo se aplica un filtro de captura?"
+  o: ["Antes de empezar: solo guarda lo que cumple", "Al final", "Al imprimir", "Solo con HTTPS"]
+  e: "Lo que descarta no se puede recuperar."
+  ref: "wireshark#2-filtros-lo-que-más-vale"
+- q: "¿Qué muestra el filtro `ip.addr == 10.0.0.5`?"
+  o: ["El tráfico desde esa IP o hacia ella", "Solo lo que envía", "Solo lo que recibe", "Todo menos esa IP"]
+  e: "Para una sola dirección usa `ip.src` o `ip.dst`."
+  ref: "wireshark#2-filtros-lo-que-más-vale"
+- q: "Una consulta DNS responde `NXDOMAIN`. ¿Qué significa?"
+  o: ["Ese nombre no existe", "El servidor DNS está apagado", "La web está cifrada", "Falta el cable"]
+  e: "Si el servidor estuviera caído, no habría respuesta."
+  ref: "wireshark#3-qué-mirar-en-cada-protocolo"
+- q: "El filtro se pone rojo. ¿Qué pasa?"
+  o: ["La sintaxis no es correcta", "No hay paquetes", "La red va lenta", "Has encontrado un ataque"]
+  e: "Mira que lleve `==` con dos signos."
+  ref: "wireshark#2-filtros-lo-que-más-vale"
+parejas:
+- ["ARP", "Pregunta qué MAC tiene una IP"]
+- ["ICMP", "Protocolo del ping"]
+- ["`RST`", "Conexión rechazada"]
+- ["`Retransmission`", "Se ha perdido algún paquete"]
+- ["`tshark`", "Versión para la terminal"]
+- ["`.pcapng`", "Fichero de captura"]
+caza:
+  titulo: "Notas de una captura, con tres errores"
+  lineas:
+  - ["Objetivo: ver por qué no carga la web de prueba en el puerto 8000"]
+  - ["1. Interfaz: lo, porque el servidor está en mi equipo"]
+  - ["2. Filtro de captura: port 8000"]
+  - ["3. Filtro de visualización: tcp.port = 8000", "Se compara con dos signos: tcp.port == 8000."]
+  - ["4. Saludo TCP correcto: SYN, ACK, SYN-ACK", "El orden es SYN, SYN-ACK, ACK."]
+  - ["5. Clic derecho, Seguir, Flujo TCP"]
+  - ["6. Respuesta: HTTP 404, así que ha fallado el servidor", "Los 4xx son errores de la petición: esa ruta no existe. Los del servidor son 5xx."]
+  - ["7. Con HTTPS solo vería el saludo TLS y datos cifrados"]
+  - ["8. Guardar la captura en .pcapng"]

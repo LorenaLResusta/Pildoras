@@ -1,0 +1,55 @@
+quiz:
+- q: "¿Qué tienen en común YAML y JSON?"
+  o: ["Representan los mismos tipos de datos", "Los dos admiten comentarios", "Los dos usan llaves siempre", "Los dos son lenguajes de programación"]
+  e: "Textos, números, listas y diccionarios."
+  ref: "yaml-y-json#para-qué-sirve"
+- q: "¿Qué fallo tiene `[80, 443,]` en JSON?"
+  o: ["La coma final", "Los corchetes", "Los números sin comillas", "El espacio"]
+  e: "No puede haber coma después del último elemento."
+  ref: "yaml-y-json#1-json-en-un-minuto"
+- q: "¿Qué comillas acepta JSON para los textos?"
+  o: ["Las dobles", "Las simples", "Las dos", "Ninguna"]
+  e: "También en los nombres de las claves."
+  ref: "yaml-y-json#1-json-en-un-minuto"
+- q: "¿Qué hace `|` en YAML?"
+  o: ["Conserva los saltos de línea de un texto largo", "Une dos ficheros", "Empieza un comentario", "Crea una lista"]
+  e: "`>` une las líneas en una sola."
+  ref: "yaml-y-json#2-yaml-en-cinco-reglas"
+- q: "Escribes `pais: NO` y el programa recibe `false`. ¿Cómo lo arreglas?"
+  o: ["Con comillas: `\"NO\"`", "En minúsculas", "Con un guion delante", "Con un tabulador"]
+  e: "Es el conocido «problema de Noruega»."
+  ref: "yaml-y-json#2-yaml-en-cinco-reglas"
+- q: "¿Qué muestra `jq '.limites.cpu' fichero.json`?"
+  o: ["El valor de `cpu` dentro de `limites`", "El fichero entero", "El número de claves", "El consumo de CPU"]
+  e: "El punto entra en cada nivel."
+  ref: "yaml-y-json#1-json-en-un-minuto"
+- q: "¿En qué formato se escriben los manifiestos de Kubernetes?"
+  o: ["YAML", "HTML", "CSV", "INI"]
+  e: "Igual que Compose, GitHub Actions y Ansible."
+  ref: "yaml-y-json#4-dónde-te-los-vas-a-encontrar"
+parejas:
+- ["`{ }`", "Objeto de JSON"]
+- ["`[ ]`", "Lista"]
+- ["`#`", "Comentario en YAML"]
+- ["`null`", "Sin valor"]
+- ["`yamllint`", "Revisa un fichero YAML"]
+- ["`jq`", "Ordena y consulta JSON"]
+caza:
+  titulo: "Configuración en YAML, con tres errores"
+  lineas:
+  - ["# Tienda del instituto"]
+  - ["nombre: tienda"]
+  - ["replicas: 3"]
+  - ["version: 3.10", "Se entiende como el número 3.1. Con comillas: \"3.10\"."]
+  - ["activo: true"]
+  - ["puertos:"]
+  - ["  - 80"]
+  - ["  - 443"]
+  - ["limites:"]
+  - ["  cpu:500m", "Falta el espacio después de los dos puntos: cpu: 500m."]
+  - ["  memoria: 256Mi"]
+  - ["hora: \"22:30\""]
+  - ["mensaje: Aviso: cerrado por obras", "Hay dos veces «: » en la línea. El texto va entre comillas."]
+  - ["descripcion: |"]
+  - ["  Varias líneas"]
+  - ["  con sus saltos."]
