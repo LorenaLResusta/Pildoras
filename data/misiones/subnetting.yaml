@@ -1,0 +1,50 @@
+quiz:
+- q: "¿Qué indica la máscara?"
+  o: ["Dónde acaba la parte de red y empieza la de host", "La velocidad de la red", "El número de routers", "La dirección del servidor"]
+  e: "Con ella se sabe si dos equipos están en la misma red."
+  ref: "subnetting-ipv4#para-qué-sirve"
+- q: "¿Qué máscara corresponde a `/28`?"
+  o: ["255.255.255.240", "255.255.255.224", "255.255.255.248", "255.255.255.28"]
+  e: "240 son cuatro bits a 1 en el último octeto."
+  ref: "subnetting-ipv4#1-lo-mínimo-para-empezar"
+- q: "¿Qué dirección no puedes poner a un equipo?"
+  o: ["La primera de la subred", "La segunda", "Una acabada en 10", "La penúltima"]
+  e: "La primera es la de red. La última, la de «broadcast», tampoco se asigna."
+  ref: "subnetting-ipv4#1-lo-mínimo-para-empezar"
+- q: "¿Cuál es la red de `192.168.1.200/27`?"
+  o: ["192.168.1.192", "192.168.1.200", "192.168.1.128", "192.168.1.224"]
+  e: "El bloque es 32 y el múltiplo que no pasa de 200 es 192."
+  ref: "subnetting-ipv4#2-el-método-rápido-dada-una-ip-cuál-es-su-red"
+- q: "¿Cuál es el «broadcast» de `10.1.20.5/20`?"
+  o: ["10.1.31.255", "10.1.20.255", "10.1.16.255", "10.1.32.0"]
+  e: "El salto es 16 en el tercer octeto: la red va de 10.1.16.0 a 10.1.31.255."
+  ref: "subnetting-ipv4#2-el-método-rápido-dada-una-ip-cuál-es-su-red"
+- q: "Necesitas 10 subredes iguales a partir de un `/24`. ¿Qué prefijo usas?"
+  o: ["/28", "/27", "/26", "/34"]
+  e: "Hacen falta 4 bits, porque 2⁴ = 16. Y 24 + 4 = 28."
+  ref: "subnetting-ipv4#3-partir-una-red-en-subredes-iguales"
+- q: "Un aula tendrá 120 equipos. ¿Cuál es el prefijo más ajustado?"
+  o: ["/25", "/24", "/26", "/27"]
+  e: "Un `/25` da 126 hosts; un `/26` se queda en 62."
+  ref: "subnetting-ipv4#4-calcular-qué-prefijo-necesita-un-número-de-equipos"
+parejas:
+- ["`/30`", "2 hosts, para enlaces entre routers"]
+- ["`/24`", "254 hosts"]
+- ["255.255.255.192", "`/26`"]
+- ["«Broadcast»", "La última dirección de la subred"]
+- ["VLSM", "Subredes de tamaños distintos"]
+- ["`ipcalc`", "Comprueba tus cálculos"]
+caza:
+  titulo: "Reparto de 192.168.1.0/24, con tres errores"
+  lineas:
+  - ["Aula, 100 equipos: 192.168.1.0/25"]
+  - ["  Puerta de enlace: 192.168.1.1"]
+  - ["  Broadcast: 192.168.1.128", "Es la última del bloque: 192.168.1.127. La .128 ya es de la red siguiente."]
+  - ["Oficina, 50 equipos: 192.168.1.128/26"]
+  - ["  Rango útil: de 192.168.1.129 a 192.168.1.190"]
+  - ["  Impresora: 192.168.1.191", "Es el broadcast de la oficina. No se asigna a ningún equipo."]
+  - ["Taller, 25 equipos: 192.168.1.176/27", "Se solapa con la oficina, que llega hasta la .191. El siguiente bloque libre es 192.168.1.192/27."]
+  - ["  Máscara: 255.255.255.224"]
+  - ["Enlace entre routers: 192.168.1.224/30"]
+  - ["  Router A: 192.168.1.225"]
+  - ["  Router B: 192.168.1.226"]

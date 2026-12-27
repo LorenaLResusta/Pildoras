@@ -114,6 +114,9 @@ Y para convertir de uno a otro con Python:
 python3 -c 'import yaml,json,sys; print(json.dumps(yaml.safe_load(sys.stdin), indent=2))' < fichero.yaml
 ```
 
+> [!TIP]
+> **Convierte el YAML a JSON cuando no entiendas un error.** En JSON se ven las llaves y las comillas, y salta a la vista qué ha quedado dentro de qué.
+
 ## 4. Dónde te los vas a encontrar
 
 | Herramienta | Fichero | Formato |
@@ -203,3 +206,6 @@ Un error de indentación de **un solo espacio** en un fichero de flujo de CI hac
 - Los dos describen listas, diccionarios, textos, números, booleanos y `null`.
 - **Valida siempre**: `jq .`, `yamllint`, `yaml.safe_load`.
 - Entrecomilla lo que parezca un número, una hora o un booleano pero sea un texto.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la píldora? Intenta ganar la medalla en el [juego](/yaml-juego/): quiz, parejas y caza de errores.

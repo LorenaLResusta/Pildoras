@@ -108,6 +108,9 @@ Host web
 
 Ahora basta con `ssh web`. El mismo alias funciona con `scp`, `sftp` y `rsync`.
 
+> [!TIP]
+> **Una clave por equipo.** Crea una en el portátil y otra en el ordenador de clase. Si pierdes uno, retiras solo esa clave y sigues trabajando con la otra.
+
 ## 4. Copiar ficheros y abrir túneles
 
 ```bash
@@ -204,3 +207,6 @@ Necesitas dos máquinas: **cliente** y **servidor** (pueden ser dos VM, o tu equ
 - Protege la privada con **frase de paso** y permisos `600`.
 - `~/.ssh/config` para alias; `ssh-agent` para no repetir la frase.
 - En el servidor: `PasswordAuthentication no`, `PermitRootLogin no`, y **prueba antes de cerrar**.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la píldora? Intenta ganar la medalla en el [juego](/ssh-juego/): quiz, parejas y caza de errores.

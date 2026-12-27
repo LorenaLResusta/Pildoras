@@ -23,13 +23,19 @@ Todas siguen el mismo esquema:
 
 | Píldora | Duración | Te sirve en | Qué consigues |
 |---|---|---|---|
-| [SSH y claves](/ssh-y-claves/) | 40 min | Sistemas, despliegue, Git | Entrar en un servidor sin contraseña y dejarlo bien cerrado |
-| [YAML y JSON](/yaml-y-json/) | 35 min | Docker, Kubernetes, CI/CD, Ansible | Leer, escribir y validar ficheros de configuración sin sustos |
-| [Subnetting IPv4](/subnetting-ipv4/) | 45 min | Redes, seguridad, nube | Calcular red, broadcast y rango de hosts en 30 segundos |
-| [Wireshark: leer una captura](/wireshark/) | 45 min | Redes, seguridad, depuración | Capturar tráfico y encontrar justo el paquete que buscas |
+| [SSH y claves](/ssh-y-claves/) · [Juego](/ssh-juego/) | 40 min | Sistemas, despliegue, Git | Entrar en un servidor sin contraseña y dejarlo bien cerrado |
+| [YAML y JSON](/yaml-y-json/) · [Juego](/yaml-juego/) | 35 min | Docker, Kubernetes, CI/CD, Ansible | Leer, escribir y validar ficheros de configuración sin sustos |
+| [Subnetting IPv4](/subnetting-ipv4/) · [Juego](/subnetting-juego/) | 45 min | Redes, seguridad, nube | Calcular red, broadcast y rango de hosts en 30 segundos |
+| [Wireshark: leer una captura](/wireshark/) · [Juego](/wireshark-juego/) | 45 min | Redes, seguridad, depuración | Capturar tráfico y encontrar justo el paquete que buscas |
 
 > [!NOTE]
 > ¿Falta alguna píldora que te gustaría tener? Dilo en clase: el menú **Píldoras formativas** de la cabecera irá creciendo a lo largo del curso.
+
+## Tu progreso
+
+Cada píldora tiene un **juego** con tres retos: quiz, parejas y caza de errores. Complétalos para ganar su medalla y subir de nivel. Las marcas se guardan solo en este navegador.
+
+{{< progreso >}}
 
 ## Cómo sacarles partido
 

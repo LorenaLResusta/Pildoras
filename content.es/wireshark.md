@@ -80,6 +80,9 @@ La barra se pone **verde** si el filtro es válido y **roja** si no.
 
 **Truco imprescindible:** clic derecho sobre un paquete → **Seguir → Flujo TCP**. Te muestra la conversación entera (petición y respuesta) como texto legible.
 
+> [!TIP]
+> **Captura poco y con una pregunta.** Escribe qué quieres saber, empieza a capturar, repite el fallo una vez y para. Es más fácil leer 50 paquetes que 50 000.
+
 ## 3. Qué mirar en cada protocolo
 
 | Protocolo | Qué buscar | Pista de problema |
@@ -155,3 +158,6 @@ Todo en tu **propio equipo**, sin tocar la red de nadie.
 - **Seguir → Flujo TCP** convierte una conexión en una conversación legible.
 - Aprende a reconocer: ARP (quién tiene la IP), DNS (nombre → IP), el saludo TCP y los códigos HTTP.
 - Captura **solo donde tengas permiso**.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la píldora? Intenta ganar la medalla en el [juego](/wireshark-juego/): quiz, parejas y caza de errores.
