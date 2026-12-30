@@ -64,6 +64,8 @@ Los valores `128, 192, 224, 240, 248, 252` salen de sumar bits desde la izquierd
 - **Dirección de *broadcast*:** la última (todos los bits de host a 1). Llega a todos.
 - **Hosts útiles:** todas las de en medio → `2^(32−n) − 2`.
 
+{{< ilustra id="subred-bits" alt="La dirección 192.168.10.77 con prefijo 26. Los primeros 26 bits son de red y los 6 últimos de equipo. Con 6 bits hay 64 combinaciones, menos dos reservadas: 62 equipos." pie="El prefijo dice dónde está el corte entre red y equipo." >}}
+
 ## 2. El método rápido: «dada una IP, ¿cuál es su red?»
 
 Ejemplo: **`192.168.10.77/26`**.
@@ -75,6 +77,8 @@ Ejemplo: **`192.168.10.77/26`**.
 5. **Rango útil:** `192.168.10.65` – `192.168.10.126` → **62 hosts**.
 
 Si el prefijo cae en el 3.º octeto, el método es igual pero el «salto» se aplica a ese octeto. Ejemplo: **`172.16.35.9/21`** → 21 = 8 + 8 + 5 → el 3.er octeto tiene 5 bits de red y salto `2^3 = 8`: múltiplos de 8 → 32 ≤ 35 < 40. Red **`172.16.32.0`**, broadcast **`172.16.39.255`**, rango `172.16.32.1 – 172.16.39.254` → **2046 hosts**.
+
+{{< ilustra id="subred-saltos" alt="Con prefijo 26 las redes van de 64 en 64: 0, 64, 128 y 192. La dirección que acaba en 77 cae entre 64 y 128, así que su red es la 64 y su difusión la 127." pie="El 77 cae en el tramo que empieza en 64." >}}
 
 > [!TIP]
 > **Comprueba con una resta.** *Broadcast* menos red, más uno, tiene que dar el tamaño del bloque. En el ejemplo: 127 − 64 + 1 = 64. Si no cuadra, repasa el múltiplo.

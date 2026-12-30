@@ -81,6 +81,8 @@ descripcion: |
   respetando los saltos.
 ```
 
+{{< ilustra id="yaml-sangria" alt="La sangría decide a quién pertenece cada línea. Con puertos dos espacios más adentro que web, los puertos son de web. Si puertos está al mismo nivel que web, ya no le pertenece." pie="Dos espacios de diferencia cambian el significado." >}}
+
 1. **Se anida con espacios** (normalmente 2). **Nunca con tabuladores**: el fichero no es válido.
 2. `clave: valor` — **un espacio después de los dos puntos**.
 3. Una **lista** se escribe con un guion por elemento (`- `), o en una línea `[80, 443]`.
@@ -96,6 +98,8 @@ descripcion: |
 | `hora: 22:30` | A veces un número en base 60 | `hora: "22:30"` |
 | `mensaje: hola: mundo` | Error: dos `:` seguidos | `mensaje: "hola: mundo"` |
 | Mezclar 2 y 4 espacios | Error de indentación | Un solo estilo en todo el fichero |
+
+{{< ilustra id="yaml-trampas" alt="Tres valores que YAML puede interpretar de otra manera: no puede acabar como falso, 3.10 como 3.1 y 012 como 10 u otro número. Con comillas se quedan como texto." pie="Ante la duda, comillas." >}}
 
 > [!TIP]
 > **Ante la duda, entrecomilla los textos.** `"3.10"`, `"NO"`, `"22:30"` son siempre textos.
