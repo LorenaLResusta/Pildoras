@@ -63,6 +63,8 @@ ssh-keygen -t ed25519 -C "lorena@aula"
 > [!WARNING]
 > **La clave privada no se manda por correo, no se sube a GitHub, no se pega en un chat.** Si lo haces por error, genera un par nuevo y retira la pública de todos los sitios.
 
+{{< ilustra id="ud05-ssh" alt="Un par de claves SSH. La privada se queda en tu equipo y no sale nunca. La pública se copia en GitHub. Al conectar, GitHub lanza un reto que solo puede resolver quien tiene la privada." pie="La pública se reparte; la privada no sale de tu equipo." >}}
+
 ## 2. Copiar la clave pública al servidor
 
 ```bash
@@ -84,6 +86,8 @@ The authenticity of host '192.168.56.20 (192.168.56.20)' can't be established.
 ED25519 key fingerprint is SHA256:Qk3j…
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
 ```
+
+{{< ilustra id="ssh-huella" alt="La primera vez, SSH enseña la huella del servidor y pregunta. Si dices que sí, la guarda en known_hosts. Las siguientes veces la compara: si coincide entra y si cambia avisa, porque puede ser otro equipo." pie="La huella es el DNI del servidor: se apunta la primera vez y se comprueba siempre." >}}
 
 SSH te enseña la **huella** del servidor y la guarda en `~/.ssh/known_hosts` si dices `yes`. La próxima vez, si la huella **cambia**, te avisa con un enorme `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED`. Puede ser una reinstalación legítima… o alguien suplantando al servidor. Si no esperabas el cambio, **no sigas**.
 
@@ -120,6 +124,8 @@ ssh -L 8080:localhost:80 web         # túnel: tu puerto 8080 → el puerto 80 d
 ```
 
 Con el túnel abierto, `http://localhost:8080` en tu navegador te enseña la web que solo escucha en el servidor. Así se llega a paneles de administración sin exponerlos a Internet.
+
+{{< ilustra id="ssh-tunel" alt="Un túnel SSH. La base de datos solo acepta conexiones desde el propio servidor. El túnel une el puerto 3307 de tu equipo con el 3306 del servidor y todo viaja cifrado por SSH." pie="Tu programa se conecta a su propio equipo y el túnel lo lleva hasta la base de datos." >}}
 
 ## 5. Dejar el servidor bien cerrado
 

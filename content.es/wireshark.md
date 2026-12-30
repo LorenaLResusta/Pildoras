@@ -50,6 +50,8 @@ pasos:
 | **Detalle** (centro) | El paquete seleccionado, **capa por capa** (Ethernet → IP → TCP → HTTP…) |
 | **Bytes** (abajo) | El contenido en hexadecimal y texto |
 
+{{< ilustra id="wireshark-ventana" alt="La ventana de Wireshark tiene tres paneles. Arriba, la lista de paquetes, uno por línea. En medio, el detalle del paquete elegido, por capas. Abajo, sus bytes en hexadecimal." pie="Se elige arriba, se despliega en medio y abajo están los bytes." >}}
+
 3. Guarda la captura (`.pcapng`) para analizarla luego o enseñársela a alguien.
 
 **En terminal**, la versión sin ventanas es `tshark`: `sudo tshark -i lo -f "port 8000" -c 20`.
@@ -92,6 +94,8 @@ La barra se pone **verde** si el filtro es válido y **roja** si no.
 | **DNS** | Consulta (`A example.com`) y respuesta con la IP | `NXDOMAIN` = no existe · sin respuesta = DNS caído |
 | **TCP** | El saludo SYN → SYN,ACK → ACK; `RST` = conexión rechazada | Muchos `SYN` sin respuesta; `Retransmission` = pérdida |
 | **HTTP** | Método, ruta, código (200, 301, 404, 500) | 4xx = error del cliente · 5xx = del servidor |
+
+{{< ilustra id="wireshark-encapsular" alt="Un mensaje HTTP viaja metido en cuatro cajas: HTTP dentro de TCP, TCP dentro de IP e IP dentro de Ethernet. Wireshark las muestra en ese orden." pie="Cada capa mete a la anterior en su propia caja." >}}
 
 > [!IMPORTANT]
 > **HTTPS no se puede leer** (está cifrado): verás el saludo TLS y bytes ilegibles. Lo que se ve «en claro» en HTTP es justo la razón por la que **hay que usar HTTPS**.
